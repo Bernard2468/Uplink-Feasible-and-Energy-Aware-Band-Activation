@@ -76,8 +76,8 @@ commit. Runs that failed a gate were kept under their own file names
 after a run is a dated amendment in the protocol. Predictions that did not hold are reported as failed. One
 example is prediction P1 of the directional-interference stage (E1c.3), whose median clause failed.
 
-The held-out test is the strictest case. Its four predictions (H1, H2, H4 and Q3) were committed in `e55fd3a`
-before the held-out week entered any analysis, and the results were committed in `1dfbc03`. All four held.
+The held-out test is the strictest case. Its four predictions (H1, H2, H4 and Q3) were committed in `b13903a`
+before the held-out week entered any analysis, and the results were committed in `c695641`. All four held.
 
 The protocols in [`docs/`](docs/) are the full record of decisions, amendments, errata and their reasons:
 
@@ -133,6 +133,10 @@ Each stage folder under `results/phase2/` and `results/phase3/` holds three file
 - `manifest.json`: the commit at run time (`git_head_at_run`), the Python, NumPy and SciPy versions, and SHA-256
   hashes of the configuration, every input and every output.
 
+Commit messages were edited on 8 December 2026, which changed every commit identifier but no file. The
+manifests and protocols cite the original identifiers; [`docs/COMMIT_MAP.md`](docs/COMMIT_MAP.md) gives the
+current one for each, and each pair has identical file contents.
+
 Per-realization arrays (`raw/` subfolders, about 430 MB in total) are not under version control. The manifests
 record their hashes, and the scripts regenerate them. `results/verification/` holds the build and
 regression logs of the simulator environment.
@@ -164,11 +168,12 @@ E1c.2 → E1c.3 → P3.1 → P3.2a → P3.2b → P3.2c → P3.3 → P3.4 → fig
 
 Each stage reads the outputs of the stages before it, including their `raw/` arrays, and checks their hashes
 against the upstream manifests. To reproduce a result exactly, check out the commit recorded in
-its manifest and run the script with its default paths. For example, for the held-out test:
+its manifest (current identifier in [`docs/COMMIT_MAP.md`](docs/COMMIT_MAP.md)) and run the script with its
+default paths. For example, the held-out test ran on the commit recorded as `e55fd3a`, now `b13903a`:
 
 ```bash
-git checkout e55fd3a4ff387c4998aebe8dbff99fb8833214d5
-python scripts/p3_4_heldout.py --git-head e55fd3a4ff387c4998aebe8dbff99fb8833214d5
+git checkout b13903ad14ef29e4051d6ea5595a222d889cb84e
+python scripts/p3_4_heldout.py --git-head b13903ad14ef29e4051d6ea5595a222d889cb84e
 ```
 
 The Phase 3 scripts from P3.2a onward also accept `--smoke-realizations N`, a short code-path test. A smoke run
